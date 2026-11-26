@@ -1,9 +1,12 @@
 # ================================
 # Stage 1: Builder (Native Debian)
 # ================================
-FROM postgres:16-bookworm AS builder
-ARG RDKIT_VERSION=Release_2025_03_1
-ENV PG_MAJOR=16
+ARG RDKIT_VERSION=Release_2026_09_2
+ARG PG_MAJOR=18
+FROM postgres:${PG_MAJOR}-trixie AS builder
+# Redeclare in builder scope 
+ARG RDKIT_VERSION
+ARG PG_MAJOR
 
 # 1. Install build tools and dependencies
 RUN apt-get update && apt-get install -y --no-install-recommends \
@@ -68,19 +71,18 @@ RUN cp /usr/share/postgresql/${PG_MAJOR}/extension/rdkit* /dist/usr/share/postgr
 # ================================
 # Stage 2: Final Image
 # ================================
-FROM postgres:16-bookworm
-ENV PG_MAJOR=16
+FROM postgres:${PG_MAJOR}-trixie
 
 # 1. Copy all artifacts from builder in a single layer
 COPY --from=builder /dist /
 
 # 2. Install runtime dependencies & Configure System
 RUN apt-get update && apt-get install -y --no-install-recommends \
-    libboost-serialization1.74.0 \
-    libboost-system1.74.0 \
-    libboost-iostreams1.74.0 \
-    libboost-python1.74.0 \
-    libpython3.11 \
+    libboost-serialization1.83.0 \
+    libboost-system1.83.0 \
+    libboost-iostreams1.83.0 \
+    libboost-python1.83.0 \
+    libpython3.13 \
     python3-numpy \
     libxml2 \
     libfreetype6 \
