@@ -32,7 +32,7 @@ jobs:
 
       - name: Set rdkit version short tag
         run: |
-          echo "RDKIT_VERSION_SHORT=${RDKIT_VERSION/_Release/}" >> "$GITHUB_ENV"
+          echo "RDKIT_VERSION_SHORT=${RDKIT_VERSION/Release_/}" >> "$GITHUB_ENV"
 
       - name: Log in to Container Registry
         uses: docker/login-action@v4
@@ -78,7 +78,7 @@ jobs:
 
       - name: Set rdkit version short tag
         run: |
-          echo "RDKIT_VERSION_SHORT=${RDKIT_VERSION/_Release/}" >> "$GITHUB_ENV"
+          echo "RDKIT_VERSION_SHORT=${RDKIT_VERSION/Release_/}" >> "$GITHUB_ENV"
 
       - name: Log in to Container Registry
         uses: docker/login-action@v4
@@ -117,6 +117,10 @@ jobs:
 
       - name: Set release date
         run: echo "RELEASE_DATE=$(date +%Y.%m.%d)" >> ${GITHUB_ENV}
+
+      - name: Set rdkit version short tag
+        run: |
+          echo "RDKIT_VERSION_SHORT=${RDKIT_VERSION/Release_/}" >> "$GITHUB_ENV"
 
       - name: Log in to Container Registry
         uses: docker/login-action@v4
